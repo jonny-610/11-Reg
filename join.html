@@ -25,7 +25,7 @@ header{background:var(--head);color:var(--head-ink);padding:calc(20px + env(safe
 h1{font:700 46px/1 var(--display);text-transform:uppercase;margin:8px 0 10px;letter-spacing:.01em}
 h1 span{color:var(--accent)}
 .lede{margin:0;font-size:17px;opacity:.92}
-.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.dates div{background:rgba(255,255,255,.08);border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px}.dates span{display:block;font-size:12px;white-space:nowrap;opacity:.8;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.dates b{font:700 24px/1.1 var(--display);white-space:nowrap;text-transform:uppercase}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.dates div{min-width:0;background:rgba(255,255,255,.08);border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px}.dates span{display:block;font-size:12px;white-space:nowrap;opacity:.8;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.dates b{font:700 24px/1.1 var(--display);text-transform:uppercase}
 .chip{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.12);font:700 14px var(--display);letter-spacing:.08em;text-transform:uppercase}
 .chip.open::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#5BD68A;margin-right:8px;vertical-align:1px}
 main{padding:0 16px calc(32px + env(safe-area-inset-bottom))}
@@ -66,7 +66,7 @@ footer{text-align:center;margin-top:22px}footer a{color:var(--muted)}
   <p class="brand">11 EOD&amp;S Darts League</p>
   <h1>Season 2 <span>sign-up</span></h1>
   <p class="lede">Put your name down for the next season. It takes 2 minutes.</p>
-  <div class="dates"><div><span>Season starts</span><b>Fri 11 Dec</b></div><div><span>1st tournament</span><b>Wed 16 Dec</b></div></div>
+  <div class="dates"><div><span>Season starts</span><b>7 Dec or 11 Jan</b></div><div><span>Tournaments</span><b>Every 2 weeks</b></div></div>
   <span class="chip" id="status">Checking…</span>
 </div></header>
 <main><div class="wrap">
@@ -75,7 +75,7 @@ footer{text-align:center;margin-top:22px}footer a{color:var(--muted)}
     <h2>We're moving to Discord</h2>
     <p>To make the league better to follow, these are moving to our Discord server:</p>
     <ul class="moves">
-      <li><span class="ic" aria-hidden="true">👥</span><span><b>Groups</b>Your division gets its own channels.</span></li>
+      <li><span class="ic" aria-hidden="true">👥</span><span><b>Groups</b>The league gets its own fixtures, results and table channels.</span></li>
       <li><span class="ic" aria-hidden="true">💬</span><span><b>General chat</b>Banter, darts talk and news in one place.</span></li>
       <li><span class="ic" aria-hidden="true">📅</span><span><b>Arranging matches</b>Fixtures post every Monday. Sort a time with your opponent there.</span></li>
     </ul>
@@ -122,9 +122,9 @@ footer{text-align:center;margin-top:22px}footer a{color:var(--muted)}
     <h2>What happens next</h2>
     <ol class="steps">
       <li><span>An admin checks your screenshot.</span></li>
-      <li><span>Before the season starts on Fri 11 Dec, everyone is split into 3 divisions by average, so you play people at your level.</span></li>
-      <li><span>Your fixtures post in your division's Discord channel. Play them on the league site.</span></li>
-      <li><span>First tournament: Wed 16 Dec. Entries open on the league site.</span></li>
+      <li><span>Everyone plays in <b>one big league</b>: 2 matches a week for 10 weeks. New matches come out every Monday. Start date confirmed after the poll closes.</span></li>
+      <li><span>Tap <b>Ask to play</b> on the league site to arrange each match. No reply in 48 hours = a win for the player who asked. Nobody asks by Sunday = a loss for both.</span></li>
+      <li><span>Tournaments every 2 weeks. Entries on the league site and in Discord.</span></li>
     </ol>
   </section>
 

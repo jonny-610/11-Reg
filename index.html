@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-/S003hMEDoSzEFbLKwvcOcJ3MmfahT1gnIwZXbL0Oak=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-v1/jJugOrdtOhSH2Lsze5+NjWVfInIaN4tD+yxO72/E=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2A25">
@@ -446,7 +446,7 @@ label.f{font-size:13px}
         <div class="row"><label class="f">Season name<input id="seName" maxlength="40"></label><label class="f">Start (Monday)<input id="seStart" type="date"></label><label class="f" style="flex:0 1 90px">Weeks<input id="seWeeks" type="number" min="1" max="52" inputmode="numeric"></label></div>
         <div class="row" style="margin-top:8px"><button class="btn" id="seSave">Save changes to this season</button></div>
         <p class="note" style="margin-top:12px">Ending the season saves the final tables and honours to <b>Past seasons</b> on the League page, then starts a fresh season with everyone on 0. Players keep their divisions; move anyone you want to promote or relegate on the Players page.</p>
-        <div class="row"><label class="f">New season name<input id="nsName" maxlength="40" placeholder="Season 2"></label><label class="f">Start (Monday)<input id="nsStart" type="date"></label><label class="f" style="flex:0 1 90px">Weeks<input id="nsWeeks" type="number" min="1" max="52" value="4" inputmode="numeric"></label></div>
+        <div class="row"><label class="f">New season name<input id="nsName" maxlength="40" placeholder="Season 2"></label><label class="f">Start (Monday)<input id="nsStart" type="date"></label><label class="f" style="flex:0 1 90px">Weeks<input id="nsWeeks" type="number" min="1" max="52" value="10" inputmode="numeric"></label></div>
         <div class="row" style="margin-top:8px"><button class="btn primary" id="nsGo">End this season &amp; start new</button></div>
       </details>
       <p class="err" id="adminMsg" style="text-align:left"></p>
@@ -477,6 +477,15 @@ label.f{font-size:13px}
 
   <section class="view" id="v-rules" hidden>
     <div class="card" id="rulesWelcome" hidden style="border-color:var(--ok);background:var(--ok-soft)"></div>
+    <div class="card rules" id="s2rules" style="border:2px solid var(--accent)"><h2 style="margin-top:0">Season 2 rules: one league</h2><ul>
+      <li>Everyone plays in <b>one league table</b>. No divisions.</li>
+      <li><b>2 matches a week for 10 weeks.</b> New matches come out every Monday morning, on <b>My matches</b> and in Discord #fixtures. Play them by <b>Sunday 23:59</b>.</li>
+      <li>Same match format: 501, best of 8 legs, first to 5 wins, 4-4 is a draw. Win 3 pts, draw 1, loss 0.</li>
+      <li><b>Arranging:</b> tap <b>Ask to play</b> on My matches and say when suits you. It posts in Discord. Your opponent has <b>48 hours</b> to reply: <i>That works</i>, or suggest another time (then you have 48 hours to reply).</li>
+      <li><b>No reply in 48 hours:</b> the player who asked wins, 3 pts, 5-0.</li>
+      <li><b>Nobody asked by Sunday:</b> a loss for both players, 0 pts, 0-5.</li>
+      <li><b>Both in touch but not played:</b> an admin decides.</li>
+      <li>Tournaments every 2 weeks. Entries on the Tournaments page and in Discord.</li></ul></div>
     <div class="card rules">
       <p style="margin-top:0">Arrange matches in Discord, Signal or WhatsApp. League Discord: <a href="https://discord.gg/AjRnN5Kub" target="_blank" rel="noopener">discord.gg/AjRnN5Kub</a></p>
       <h2>Match format</h2>
@@ -593,6 +602,7 @@ async function loadData(){
   SEASONS=se.data;CURS=SEASONS[SEASONS.length-1]||{id:1,name:"Season 1",start_date:today(),weeks:4};
   S.all=r.data.filter(x=>!x.voided&&!x.disputed).map(x=>({season:x.season||1,date:x.match_date,a:x.player_a,la:x.legs_a,lb:x.legs_b,b:x.player_b,sa:x.stats_a||{},sb:x.stats_b||{}}));
   S.log=r.data.filter(x=>(x.season||1)===CURS.id&&!x.voided).map(x=>({id:x.id,date:x.match_date,a:x.player_a,la:x.legs_a,lb:x.legs_b,b:x.player_b,sub:x.submitted_by,sa:x.stats_a||{},sb:x.stats_b||{},note:x.note,proofs:x.proofs||[],created:x.created_at,cAt:x.confirmed_at,cBy:x.confirmed_by,disp:!!x.disputed,dBy:x.disputed_by,dNote:x.dispute_note}));
+  S.fix=[];S.req=[];try{const fx=await db.from("lg_fixtures").select("*").eq("season",CURS.id).order("week").order("id");if(!fx.error&&fx.data.length){S.fix=fx.data;const rq=await db.from("lg_match_requests").select("*,lg_fixtures!inner(season)").eq("lg_fixtures.season",CURS.id).order("id");if(!rq.error)S.req=rq.data}}catch(e){}
   loadedOnce=true;
   $("syncNote").textContent="Live league · updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",hour12:false});
   renderAll();if(!S.match&&!$("selA").value){$("selA").value=""}
@@ -653,7 +663,7 @@ function status(r,i,prev){
   const la=+r.la,lb=+r.lb;
   if(!((la===WIN&&lb<WIN)||(lb===WIN&&la<WIN)||(DRAW>0&&la===DRAW&&lb===DRAW)))return "Invalid score (first to 5 or 4-4)";
   let n=1;for(let j=0;j<i;j++){const q=S.log[j];if(prev[j]==="OK"&&((q.a===r.a&&q.b===r.b)||(q.a===r.b&&q.b===r.a)))n++}
-  if(n>TIMES)return "Extra match - pair already played 2x";
+  if(n>(oneLeague()?S.fix.filter(f=>!["void","double_loss"].includes(f.status)&&((f.player_a===r.a&&f.player_b===r.b)||(f.player_a===r.b&&f.player_b===r.a))).length:TIMES))return oneLeague()?"Extra match - no league match left between this pair":"Extra match - pair already played 2x";
   return "OK";
 }
 function aggregate(){
@@ -665,10 +675,11 @@ function aggregate(){
       s=s||{};if(s.tda>0){a.tdaS+=s.tda;a.tdaN++}if(s.f9>0){a.f9S+=s.f9;a.f9N++}
       ["b180","b160","b140","b120","b100","b80","b60","b40","co","dbl"].forEach(k=>a[k]+=+(s[k]||0));
       a.hf=Math.max(a.hf,+(s.hf||0));a.hs=Math.max(a.hs,+(s.hs||0));if(s.bl>0)a.bl=a.bl?Math.min(a.bl,s.bl):+s.bl})});
+  if(oneLeague())S.fix.filter(f=>f.status==="double_loss").forEach(f=>[f.player_a,f.player_b].forEach(n=>{const a=A[n];if(a){a.P++;a.L++;a.LA+=WIN}}));
   const list=Object.values(A);
   list.forEach((a,idx)=>{a.Pts=a.W*PW+a.D*PD+a.L*PL;a.PPG=a.P?a.Pts/a.P:0;a.LD=a.LF-a.LA;
     const n=list.filter(b=>b.div===a.div&&b.status==="Active").length;
-    a.due=a.status==="Active"?(n-1)*TIMES:0;a.minq=Math.ceil(a.due*MINPCT);a.elig=a.status==="Active"&&a.P>0&&a.P>=a.minq;
+    a.due=a.status==="Active"?(oneLeague()?S.fix.filter(f=>f.status!=="void"&&(f.player_a===a.name||f.player_b===a.name)).length:(n-1)*TIMES):0;a.minq=Math.ceil(a.due*MINPCT);a.elig=a.status==="Active"&&a.P>0&&a.P>=a.minq;
     a.tda=a.tdaN?a.tdaS/a.tdaN:null;a.f9=a.f9N?a.f9S/a.f9N:null;a.cop=a.dbl?a.co/a.dbl:null;
     a.key=a.status!=="Active"?-1:(a.Pts+1000)*1e8+(a.LD+1000)*1e4+a.LF*10+(100-idx)/100});
   [1,2,3].forEach(d=>{const t=list.filter(a=>a.div===d&&a.key>=0).sort((x,y)=>y.key-x.key);t.forEach((a,i)=>a.pos=i+1);
@@ -686,7 +697,7 @@ function matchDone(){const a=legsWon("A"),b=legsWon("B"),w=M().win||WIN,d=M().dr
 let typed="", dblSel=null, pendingCo=null, viewLeg=null;
 
 function populateSelects(){
-  const opts='<option value="">Choose…</option>'+[1,2,3].map(d=>`<optgroup label="Division ${d}">`+S.players.filter(p=>p.div===d&&p.status==="Active").map(p=>`<option>${esc(p.name)}</option>`).join("")+"</optgroup>").join("");
+  const opts='<option value="">Choose…</option>'+divList().map(d=>`<optgroup label="${divName(d)}">`+S.players.filter(p=>p.div===d&&p.status==="Active").map(p=>`<option>${esc(p.name)}</option>`).join("")+"</optgroup>").join("");
   ["selA","selB","qA","qB"].forEach(id=>{const v=$(id).value;$(id).innerHTML=opts;$(id).value=v});
 }
 $("matchDate").value=today();$("qDate").value=today();
@@ -899,13 +910,14 @@ function renderLog(){
 /* ---------- league + checks ---------- */
 function renderLeague(){
   const {list,sts}=aggregate();
-  $("leagueOut").innerHTML=[1,2,3].map(d=>{const t=list.filter(a=>a.div===d&&a.key>=0).sort((x,y)=>x.pos-y.pos);
-    return `<div class="divh">Division ${d}</div><div class="tw"><table><tr><th>Pos</th><th class="l">Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>+/-</th><th>Pts</th><th>Pts/game</th><th>Played</th><th>Q</th></tr>`+
+  $("leagueOut").innerHTML=divList().map(d=>{const t=list.filter(a=>a.div===d&&a.key>=0).sort((x,y)=>x.pos-y.pos);
+    return `<div class="divh">${divName(d)}</div><div class="tw"><table><tr><th>Pos</th><th class="l">Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>+/-</th><th>Pts</th><th>Pts/game</th><th>Played</th><th>Q</th></tr>`+
     t.map(a=>`<tr class="${a.q?"q":""}"><td>${a.pos}</td><td class="l"><b>${pn(a.name)}</b></td><td>${a.P}</td><td>${a.W}</td><td>${a.D}</td><td>${a.L}</td><td>${a.LD>0?"+":""}${a.LD}</td><td><b>${a.Pts}</b></td><td>${a.PPG.toFixed(2)}</td><td>${a.P}/${a.due}</td><td>${a.q?"Q":""}</td></tr>`).join("")+"</table></div>"}).join("");
   const ok=sts.filter(s=>s==="OK").length,okRows=S.log.filter((r,i)=>sts[i]==="OK");
+  const DBL=oneLeague()?S.fix.filter(f=>f.status==="double_loss").length:0;
   const sum=k=>list.reduce((s,a)=>s+a[k],0),dr=okRows.filter(r=>+r.la===DRAW&&+r.lb===DRAW).length;
   const ls=(k)=>okRows.reduce((s,r)=>s+(+(r.sa&&r.sa[k])||0)+(+(r.sb&&r.sb[k])||0),0);
-  const C=[["Matches played × 2 = total P",sum("P"),ok*2],["Wins = decisive matches",sum("W"),ok-dr],["Draws = drawn matches × 2",sum("D"),dr*2],["Legs for = legs in log",sum("LF"),okRows.reduce((s,r)=>s+ +r.la+ +r.lb,0)],["Legs against = legs for",sum("LA"),sum("LF")],
+  const C=[["Matches played × 2 = total P",sum("P"),ok*2+DBL*2],["Wins = decisive matches",sum("W"),ok-dr],["Draws = drawn matches × 2",sum("D"),dr*2],["Legs for = legs in log",sum("LF"),okRows.reduce((s,r)=>s+ +r.la+ +r.lb,0)],["Legs against = legs for",sum("LA"),sum("LF")+DBL*2*WIN],
     ["180 total",sum("b180"),ls("b180")],["100+ total",sum("b100"),ls("b100")],["Checkouts hit",sum("co"),ls("co")],["Darts at double",sum("dbl"),ls("dbl")]];
   const all=C.every(c=>c[1]===c[2]);
   $("chkTbl").innerHTML=`<tr><th class="l">Check</th><th>Players</th><th>Log</th><th></th></tr>`+C.map(c=>`<tr><td class="l">${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td><span class="pill ${c[1]===c[2]?"ok":"bad"}">${c[1]===c[2]?"OK":"CHECK"}</span></td></tr>`).join("")+
@@ -1096,8 +1108,8 @@ function renderHome(){
   if(!loadedOnce){out.innerHTML=`<div class="card"><p class="note">Loading the league…</p></div>`;return}
   const {list,sts}=aggregate(),ok=sts.filter(x=>x==="OK").length,due=list.reduce((t,a)=>t+a.due,0)/2;
   const top=(arr,f,n=3)=>arr.slice(0,n).map((a,i)=>`<li><span><span class="r">${i+1}</span>${pn(a.name)}</span><span class="v">${f(a)}</span></li>`).join("")||'<li><span class="note">Nothing yet</span></li>';
-  const lead=[1,2,3].map(d=>{const t=list.filter(a=>a.div===d&&a.key>=0).sort((x,y)=>x.pos-y.pos);
-    return `<div class="card hon"><h2>Division ${d}</h2><ol>${t.slice(0,3).map(a=>`<li><span><span class="r">${a.pos}</span><b>${pn(a.name)}</b>${a.q?' <span class="pill ok">Q</span>':""}</span><span class="note" style="font-variant-numeric:tabular-nums"><b class="v" style="font-size:18px;color:var(--ink)">${a.Pts}</b> pts · ${a.P} played</span></li>`).join("")||'<li class="note">No players</li>'}</ol>
+  const lead=divList().map(d=>{const t=list.filter(a=>a.div===d&&a.key>=0).sort((x,y)=>x.pos-y.pos);
+    return `<div class="card hon"><h2>${divName(d)}</h2><ol>${t.slice(0,3).map(a=>`<li><span><span class="r">${a.pos}</span><b>${pn(a.name)}</b>${a.q?' <span class="pill ok">Q</span>':""}</span><span class="note" style="font-variant-numeric:tabular-nums"><b class="v" style="font-size:18px;color:var(--ink)">${a.Pts}</b> pts · ${a.P} played</span></li>`).join("")||'<li class="note">No players</li>'}</ol>
       <p class="note" style="margin:6px 0 0">${t.length} players · <a href="#" data-goto="league">full table</a></p></div>`}).join("");
   const by180=list.filter(a=>a.b180>0).sort((x,y)=>y.b180-x.b180||x.name.localeCompare(y.name));
   const byHF=list.filter(a=>a.hf>0).sort((x,y)=>y.hf-x.hf||x.name.localeCompare(y.name));
@@ -1109,9 +1121,9 @@ function renderHome(){
   if(meA&&meP.status==="Active"&&meP.div){const opps=S.players.filter(p=>p.div===meP.div&&p.status==="Active"&&p.name!==ME);const okL=S.log.filter((r,i)=>sts[i]==="OK");
     const left=opps.map(o=>({n:o.name,k:TIMES-okL.filter(r=>(r.a===ME&&r.b===o.name)||(r.b===ME&&r.a===o.name)).length})).filter(x=>x.k>0);
     const toC=S.log.filter(r=>{const c=conf(r);return c.state==="wait"&&c.opp===ME}).length;
-    mineCard=`<div class="card" style="border-color:var(--accent)"><h2 style="margin-bottom:2px">Hi ${esc(ME.split(" ")[0])}</h2><p class="note" style="margin:0">Division ${meP.div} · ${meA.pos?meA.pos+ord(meA.pos)+" place":"no position yet"} · ${meA.Pts} pts from ${meA.P} played (${meA.PPG.toFixed(2)} per game)${meA.q?' · <span class="pill ok">Playoff place</span>':""}</p>
+    mineCard=`<div class="card" style="border-color:var(--accent)"><h2 style="margin-bottom:2px">Hi ${esc(ME.split(" ")[0])}</h2><p class="note" style="margin:0">${oneLeague()?"League":"Division "+meP.div} · ${meA.pos?meA.pos+ord(meA.pos)+" place":"no position yet"} · ${meA.Pts} pts from ${meA.P} played (${meA.PPG.toFixed(2)} per game)${meA.q?' · <span class="pill ok">Playoff place</span>':""}</p>
       ${toC?`<p class="banner" style="margin:8px 0 0"><b>${toC} result${toC>1?"s":""} to confirm.</b> Open My matches.</p>`:""}
-      <p style="margin:8px 0 0">${left.length?`Still to play: ${left.slice(0,6).map(x=>esc(x.n.split(" ")[0])+(x.k>1?" ×"+x.k:"")).join(", ")}${left.length>6?"…":""}`:"You've played everyone. 👏"}</p>
+      <p style="margin:8px 0 0">${oneLeague()?S.fix.filter(f=>f.status==="open"&&(f.player_a===ME||f.player_b===ME)).length+" league matches left this season.":left.length?`Still to play: ${left.slice(0,6).map(x=>esc(x.n.split(" ")[0])+(x.k>1?" ×"+x.k:"")).join(", ")}${left.length>6?"…":""}`:"You've played everyone. 👏"}</p>
       <div class="row" style="margin-top:10px"><button class="btn primary" data-goto="mine">My matches</button><button class="btn" data-goto="scorer">Score a match</button></div></div>`}
   else if(meP&&meP.status==="Pending")mineCard=`<div class="card"><h2>Hi ${esc(ME.split(" ")[0])}</h2><p class="note" style="margin:0">You're waiting for an admin to put you in a division.</p></div>`;
   out.innerHTML=mineCard+`
@@ -1170,7 +1182,7 @@ function renderMine(){
   const ok=S.log.filter((r,i)=>sts[i]==="OK");
   const rows=opps.map(o=>{const ms=ok.filter(r=>(r.a===ME&&r.b===o)||(r.b===ME&&r.a===o)).map(r=>{const mine=r.a===ME?r.la:r.lb,their=r.a===ME?r.lb:r.la;return {mine,their,res:mine>their?"W":mine<their?"L":"D"}});
     const sch=(PB[[ME,o].sort().join("|")]||[]);const nxt=sch[ms.length];return {o,ms,left:Math.max(0,TIMES-ms.length),due:nxt?nxt.date:null}});
-  const left=rows.reduce((t,r)=>t+r.left,0);
+  const left=oneLeague()?S.fix.filter(f=>f.status==="open"&&(f.player_a===ME||f.player_b===ME)).length:rows.reduce((t,r)=>t+r.left,0);
   const se=CURS;const end=se?seasonEnd(se):null;const daysLeft=end?Math.ceil((new Date(end+"T23:59:59")-new Date())/864e5):null;
   const tm=[];const t=tCur();if(t&&(t.status==="groups"||t.status==="knockout"))TS.matches.filter(m=>!m.winner&&(m.player_a===ME||m.player_b===ME)&&((t.status==="groups"&&m.stage==="group")||(t.status==="knockout"&&m.stage==="ko"))).forEach(m=>tm.push(m));
   const toConfirm=S.log.filter(r=>{const c=conf(r);return c.state==="wait"&&c.opp===ME});
@@ -1178,7 +1190,7 @@ function renderMine(){
   const confCard=toConfirm.length?`<div class="card" style="border-color:var(--accent)"><h2>Confirm your results</h2><p class="note" style="margin-top:-4px">Your opponent entered these. Confirm if they're right, or dispute within 48 hours and an admin will check the screenshots. After 48 hours they count as confirmed.</p>
     ${toConfirm.map(r=>`<div class="tm"><div class="who"><div class="w">${esc(r.a)} ${r.la}-${r.lb} ${esc(r.b)}</div><div class="note">${fmtD(r.date)} · entered by ${esc(r.sub)} · respond by ${conf(r).until.toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})} ${proofLinks(r.proofs)}</div></div><div></div>
       <div class="act"><button class="btn primary" data-cf="${r.id}">Confirm</button><input id="dn${r.id}" placeholder="What's wrong? (for dispute)" maxlength="200" style="flex:1 1 160px;width:auto"><button class="btn" data-dp="${r.id}">Dispute</button></div></div>`).join("")}<p class="err" id="cfMsg" style="text-align:left"></p></div>`:"";
-  out.innerHTML=confCard+`<div class="card"><h2 style="margin-bottom:2px">${esc(ME)}</h2><p class="note" style="margin:0">Division ${me.div} · ${a&&a.pos?`${a.pos}${ord(a.pos)} place`:"no position yet"} · ${a?a.Pts:0} pts from ${a?a.P:0} played (${a?a.PPG.toFixed(2):"0.00"} PPG) · W${a?a.W:0} D${a?a.D:0} L${a?a.L:0}${a&&a.q?' · <span class="pill ok">Playoff place</span>':""}</p>
+  out.innerHTML=confCard+`<div class="card"><h2 style="margin-bottom:2px">${esc(ME)}</h2><p class="note" style="margin:0">${oneLeague()?"League":"Division "+me.div} · ${a&&a.pos?`${a.pos}${ord(a.pos)} place`:"no position yet"} · ${a?a.Pts:0} pts from ${a?a.P:0} played (${a?a.PPG.toFixed(2):"0.00"} PPG) · W${a?a.W:0} D${a?a.D:0} L${a?a.L:0}${a&&a.q?' · <span class="pill ok">Playoff place</span>':""}</p>
     <p style="margin:8px 0 0"><b>${left}</b> league match${left===1?"":"es"} left to play${daysLeft!=null?` · ${daysLeft>0?daysLeft+" day"+(daysLeft===1?"":"s")+" until "+fmtD(end):"season ended "+fmtD(end)}`:""}${a&&a.status==="Active"&&!a.elig&&a.minq?` · play ${Math.max(0,a.minq-a.P)} more to qualify for playoffs`:""}</p>
     ${mineWaiting.length?`<p class="note" style="margin:6px 0 0">Waiting for your opponent to confirm: ${mineWaiting.map(r=>`${esc(r.a)} ${r.la}-${r.lb} ${esc(r.b)}`).join(", ")}.</p>`:""}
     <p class="note" style="margin:6px 0 0">Arrange matches in <a href="${DISCORD}" target="_blank" rel="noopener">Discord</a>, Signal or WhatsApp.</p></div>
@@ -1788,7 +1800,7 @@ const _renderMineS2=renderMine;renderMine=function(){_renderMineS2();const out=$
 const _renderLeagueS2=renderLeague;renderLeague=function(){_renderLeagueS2();const o=$("leagueOut");if(!o||!SIGNUP)return;
   const rows=S.players.filter(p=>p.status!=="Withdrawn").map(p=>({p,v:myVerify(p.name),sa:siteAvg(p.name)})).sort((a,b)=>((b.v&&b.v.status==="approved"?+b.v.tda:-1)-(a.v&&a.v.status==="approved"?+a.v.tda:-1))||a.p.name.localeCompare(b.p.name));
   const ok=rows.filter(r=>r.v&&r.v.status==="approved").length;const c=document.createElement("div");c.className="card";
-  c.innerHTML=`<h2>Season ${SIGNUP}: hold table</h2><p class="note" style="margin-top:-4px">Everyone sends a DartCounter screenshot of their average. Admins check it (✅ approved, ⏳ waiting, ❌ send again). When an admin creates the league, approved players are split by average into 3 equal divisions. <b>${ok}</b> of ${rows.length} approved.</p>
+  c.innerHTML=`<h2>Season ${SIGNUP}: hold table</h2><p class="note" style="margin-top:-4px">Everyone sends a DartCounter screenshot of their average. Admins check it (✅ approved, ⏳ waiting, ❌ send again). When the season starts, every approved player goes into one league table. <b>${ok}</b> of ${rows.length} approved.</p>
    <div class="tw"><table><tr><th>#</th><th class="l">Player</th><th>DartCounter avg</th><th>Site avg</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${pn(r.p.name)}</td><td>${vIcon(r.v)}</td><td>${r.sa?r.sa.toFixed(2):"–"}</td></tr>`).join("")}</table></div>`;
   o.prepend(c)};
 
@@ -1800,16 +1812,16 @@ function renderSignupAdmin(){let c=$("s2Card");if(!ADMIN){if(c)c.remove();return
    `<p class="note">Sign-up for <b>Season ${SIGNUP}</b> is open. ${pend.length} waiting, ${appr.length} approved.</p>
    ${pend.length?pend.map(v=>`<div class="row" style="align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0"><span style="flex:1 1 140px"><b>${esc(v.name)}</b> ${proofLinks(v.proofs)}${v.discord?`<br><span class="note">Discord: ${esc(v.discord)}</span>`:""}<br><span class="note">Site avg ${siteAvg(v.name)?siteAvg(v.name).toFixed(2):"–"}</span></span>
      <label class="f" style="flex:0 1 100px">Average<input type="number" step="0.01" id="s2v${v.id}" value="${(+v.tda).toFixed(2)}"></label><button class="btn primary" data-s2a="${v.id}">Approve</button><button class="btn" data-s2r="${v.id}">Reject</button></div>`).join(""):'<p class="note">Nothing waiting.</p>'}
-   <h3>Preview: 3 divisions by average</h3>${appr.length?`<div class="tw"><table><tr><th>Div</th><th class="l">Player</th><th>Avg</th></tr>${appr.map((v,i)=>`<tr><td>${div(i)}</td><td class="l">${esc(v.name)}</td><td>${(+v.tda).toFixed(2)}</td></tr>`).join("")}</table></div>`:'<p class="note">No approved players yet.</p>'}
-   <p class="note">Tip: start the new season under <b>Season settings</b> first, then create the league. Anyone not approved goes on hold.</p>
+   <h3>Approved players (one league)</h3>${appr.length?`<div class="tw"><table><tr><th>#</th><th class="l">Player</th><th>Avg</th></tr>${appr.map((v,i)=>`<tr><td>${i+1}</td><td class="l">${esc(v.name)}</td><td>${(+v.tda).toFixed(2)}</td></tr>`).join("")}</table></div>`:'<p class="note">No approved players yet.</p>'}
+   <p class="note">First start the new season under <b>Season settings</b> (name, start date, <b>10 weeks</b>). Then <b>Create league</b>: every approved player goes into one league and the fixtures are made, 2 a week. Anyone not approved goes on hold.</p>
    <div class="row"><button class="btn primary" id="s2Make" ${appr.length<3?"disabled":""}>Create league (${appr.length} players)</button><button class="btn" id="s2Close">Close sign-up</button></div>`}<p class="err" id="s2AErr"></p>`;
   const err=t=>{$("s2AErr").textContent=t};
   if($("s2Open"))$("s2Open").onclick=async()=>{const {error}=await db.rpc("lg_admin_signup",{p_pin:ADMIN,p_open:true});if(error)return err(error.message);await loadData();loadAdminLog()};
   if($("s2Close"))$("s2Close").onclick=async()=>{const b=$("s2Close");if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again to close";return}const {error}=await db.rpc("lg_admin_signup",{p_pin:ADMIN,p_open:false});if(error)return err(error.message);await loadData();loadAdminLog()};
   c.querySelectorAll("[data-s2a],[data-s2r]").forEach(b=>b.onclick=async()=>{const id=+(b.dataset.s2a||b.dataset.s2r),ok=!!b.dataset.s2a;const t=+$("s2v"+id).value;
     const {error}=await db.rpc("lg_admin_verify",{p_pin:ADMIN,p_id:id,p_ok:ok,p_tda:t||null,p_note:ok?null:"Screenshot didn't show the average clearly"});if(error)return err(error.message);await loadData();loadAdminLog()});
-  if($("s2Make"))$("s2Make").onclick=async()=>{const b=$("s2Make");if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again: this moves everyone into new divisions";return}
-    const {data,error}=await db.rpc("lg_admin_create_league",{p_pin:ADMIN});if(error)return err(error.message);err("");$("s2AErr").innerHTML=`<span style="color:var(--ok)">League created: ${Object.entries(data||{}).map(([d,n])=>`Div ${d}: ${n}`).join(", ")}.</span>`;await loadData();loadAdminLog()}}
+  if($("s2Make"))$("s2Make").onclick=async()=>{const b=$("s2Make");if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again: one league + fixtures";return}
+    const {data,error}=await db.rpc("lg_admin_create_league",{p_pin:ADMIN});if(error)return err(error.message);err("");$("s2AErr").innerHTML=`<span style="color:var(--ok)">League created: ${data.players} players, ${data.fixtures} matches over ${data.weeks} weeks. Fixtures post in Discord every Monday 08:00.</span>`;await loadData();loadAdminLog()}}
 const _renderAdminBitsS2=renderAdminBits;renderAdminBits=function(){_renderAdminBitsS2();renderSignupAdmin()};
 const _renderAllS2=renderAll;renderAll=function(){_renderAllS2();if(ADMIN)renderSignupAdmin()};
 setTimeout(()=>{loadData().catch(()=>{})},1200);
@@ -1992,9 +2004,78 @@ const _renderScorerF=renderScorer;renderScorer=function(){_renderScorerF();const
 (function(){const st=document.createElement("style");st.textContent=`.s2home{border:2px solid var(--accent);background:var(--soft)}.s2home h2{margin:0 0 4px}.s2home .btn,.wlhome .btn{text-decoration:none}.wlhome .row{margin-top:10px}`;document.head.appendChild(st)})();
 const _renderHomeLinks=renderHome;renderHome=function(){_renderHomeLinks();const out=$("homeOut");if(!out||!loadedOnce)return;
   if(SIGNUP>0&&!$("s2HomeCard")){const c=document.createElement("div");c.className="card s2home";c.id="s2HomeCard";
-    c.innerHTML=`<h2>🎯 Season ${SIGNUP} sign-up is open</h2><p class="note" style="margin:0">Season ${SIGNUP} starts Fri 11 Dec. First tournament Wed 16 Dec. Put your name down: it takes 2 minutes.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="join.html">Sign up for Season ${SIGNUP}</a><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a></div>`;out.prepend(c)}
+    c.innerHTML=`<h2>🎯 Season ${SIGNUP} sign-up is open</h2><p class="note" style="margin:0">One big league: 2 matches a week for 10 weeks, starting 7 Dec or 11 Jan. Tournaments every 2 weeks. Put your name down: it takes 2 minutes.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="join.html">Sign up for Season ${SIGNUP}</a><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a></div>`;out.prepend(c)}
   if(!$("wlHomeCard")){const w=document.createElement("div");w.className="card wlhome";w.id="wlHomeCard";
     w.innerHTML=`<h2 style="margin:0 0 4px">📺 Watch matches live</h2><p class="note" style="margin:0">See the score of any online match as it's played. Good for tournaments and streaming on Discord.</p><div class="row"><a class="btn" href="watch.html">Watch live</a></div>`;out.appendChild(w)}};
+
+/* ===================== 11 Regt Season 2: one league, 2 matches a week, Ask to play ===================== */
+function oneLeague(){return !!(S.fix&&S.fix.length)}
+function divList(){return oneLeague()?[1]:[1,2,3]}
+function divName(d){return oneLeague()?"League table":"Division "+d}
+(function(){const st=document.createElement("style");st.textContent=`.fxc h3{margin:14px 0 4px}.tm .who .fxs{margin-top:4px;font-size:15px;line-height:1.4;white-space:normal;overflow:visible;text-overflow:clip}#fxAdm .tm .who .note{white-space:normal;overflow:visible;text-overflow:clip}.fxi .act{flex-wrap:wrap}.fxi details{margin-top:6px;width:100%}.fxi summary{cursor:pointer;min-height:32px}.fxwk{border:2px solid var(--accent)}`;document.head.appendChild(st)})();
+const fxDeadline=f=>new Date(f.due+"T23:59:59");
+const fxOpp=f=>f.player_a===ME?f.player_b:f.player_a;
+const fxReqs=f=>(S.req||[]).filter(q=>q.fixture_id===f.id);
+const fmtDT=d=>d.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const fxBy=(q,f)=>new Date(Math.min(new Date(q.created_at).getTime()+48*3600e3,fxDeadline(f).getTime()));
+const fxDue=f=>new Date(f.due+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" 23:59";
+function fxShort(f){const rs=fxReqs(f),l=rs[rs.length-1];if(!l)return "not arranged";if(l.answer==="yes")return "on: "+l.proposed;if(!l.answered_at)return l.from_player===ME?"waiting for their reply":"they asked, reply now";return "in touch"}
+function fxItem(f){const o=fxOpp(f),rs=fxReqs(f),last=rs[rs.length-1];let line,acts="";
+  const ask=`<div class="act"><input id="fxw${f.id}" maxlength="80" placeholder="When suits you? e.g. Tue 19:00" style="flex:1 1 170px;width:auto"><button class="btn primary" data-fxask="${f.id}">Ask to play</button></div>`;
+  if(!last){line=`<span class="pill bad">Not arranged</span> Ask to play. If nobody asks by Sunday, you both take a 0-5 loss.`;acts=ask}
+  else if(!last.answered_at&&last.from_player===ME){line=`You asked: “${esc(last.proposed)}”. ${esc(o)} has until <b>${fmtDT(fxBy(last,f))}</b> to reply. No reply = your win.`}
+  else if(!last.answered_at){line=`<b>${esc(o)} asked: “${esc(last.proposed)}”.</b> Reply by <b>${fmtDT(fxBy(last,f))}</b> or the match goes to them.`;
+    acts=`<div class="act"><button class="btn primary" data-fxyes="${last.id}">That works</button><input id="fxr${last.id}" maxlength="80" placeholder="Or suggest another time" style="flex:1 1 150px;width:auto"><button class="btn" data-fxno="${last.id}">Suggest</button></div>`}
+  else if(last.answer==="yes"){line=`<span class="pill ok">Match on</span> ${esc(last.proposed)}. Score it when you play.`;acts=`<details><summary class="note">Need to change the time?</summary>${ask}</details>`}
+  else{line=`In touch: ${esc(last.reply||"")}`;acts=ask}
+  return `<div class="tm fxi"><div class="who"><div class="w">v ${pn(o)}${f.due<today()?' <span class="pill bad">Overdue</span>':""}</div><div class="note">Week ${f.week} · play by ${fxDue(f)}</div><div class="fxs">${line}</div></div><div></div>${acts}
+    <div class="act"><button class="btn" data-fxplay="${esc(o)}">Score it</button><button class="btn" data-fxenter="${esc(o)}">Enter app result</button></div></div>`}
+function fxDone(f){const o=fxOpp(f),r=f.result_id?S.log.find(x=>x.id===f.result_id):null;let t;
+  if(f.status==="played"&&r){const m=r.a===ME?+r.la:+r.lb,th=r.a===ME?+r.lb:+r.la;t=`${m>th?"Won":m<th?"Lost":"Drew"} ${m}-${th}`}
+  else if(f.status==="played")t="Played";
+  else if(f.status==="walkover")t=f.winner===ME?"Walkover win 5-0 (no reply in time)":"Walkover loss 0-5 (no reply in 48 hours)";
+  else if(f.status==="double_loss")t="Loss for both 0-5 (nobody asked to arrange it)";
+  else if(f.status==="review")t="Not played: an admin will decide";
+  else if(f.status==="void")t="Doesn't count";else t=f.status;
+  return `<div class="tm"><div class="who"><div class="w">v ${pn(o)}</div><div class="note">Week ${f.week} · ${t}</div></div><div></div></div>`}
+function fxCard(){const mine=S.fix.filter(f=>f.player_a===ME||f.player_b===ME);if(!mine.length)return "";
+  const now=mine.filter(f=>f.status==="open"&&f.starts<=today()),next=mine.filter(f=>f.starts>today()),done=mine.filter(f=>f.status!=="open").reverse();
+  const nw=next.length?next.filter(f=>f.week===next[0].week):[];
+  return `<div class="card fxc" id="fxCard"><h2>Your league matches</h2><p class="note" style="margin-top:-4px">2 matches a week. Tap <b>Ask to play</b> and say when suits you: it posts in Discord. Your opponent has 48 hours to reply or the match is yours. If nobody asks by Sunday 23:59, you both take a 0-5 loss.</p>
+    ${now.length?now.map(fxItem).join(""):`<p class="note">${next.length?"Your first matches come out on "+fmtD(next[0].starts)+".":"No matches to play right now."}</p>`}
+    ${nw.length?`<h3>Coming up: week ${nw[0].week}</h3>${nw.map(f=>`<div class="tm"><div class="who"><div class="w">v ${pn(fxOpp(f))}</div><div class="note">Out ${fmtD(f.starts)} · play by ${fxDue(f)}</div></div><div></div></div>`).join("")}`:""}
+    ${done.length?`<details><summary><b>Earlier weeks (${done.length})</b></summary>${done.map(fxDone).join("")}</details>`:""}
+    <p class="err" id="fxMsg" style="text-align:left"></p></div>`}
+function fxWire(root){
+  const act=async(fn,args,btn)=>{if(!CODE||!PCODE){$("fxMsg").textContent="Save the league code and your player code on the Home page first.";return}
+    if(btn)btn.disabled=true;const {error}=await rpcv(fn,{p_code:CODE,p_pcode:PCODE,p_name:ME,...args});
+    if(error){$("fxMsg").textContent=error.message;if(btn)btn.disabled=false;return}await loadData();const c=$("fxCard");if(c&&CURV==="mine")c.scrollIntoView({block:"start"})};
+  root.querySelectorAll("[data-fxask]").forEach(b=>b.onclick=()=>{const id=+b.dataset.fxask,w=$("fxw"+id).value.trim();if(w.length<3){$("fxMsg").textContent="Say when suits you, e.g. Tue 19:00.";$("fxw"+id).focus();return}act("lg_v_fix_request",{p_fixture:id,p_when:w},b)});
+  root.querySelectorAll("[data-fxyes]").forEach(b=>b.onclick=()=>act("lg_v_fix_reply",{p_request:+b.dataset.fxyes,p_yes:true,p_text:null},b));
+  root.querySelectorAll("[data-fxno]").forEach(b=>b.onclick=()=>{const id=+b.dataset.fxno,w=$("fxr"+id).value.trim();if(w.length<3){$("fxMsg").textContent="Type another time that suits you.";$("fxr"+id).focus();return}act("lg_v_fix_reply",{p_request:id,p_yes:false,p_text:w},b)});
+  root.querySelectorAll("[data-fxplay]").forEach(b=>b.onclick=()=>{S.match=null;save();show("scorer");$("selA").value=ME;$("selB").value=b.dataset.fxplay;window.scrollTo(0,0)});
+  root.querySelectorAll("[data-fxenter]").forEach(b=>b.onclick=()=>{show("log");$("qA").value=ME;$("qB").value=b.dataset.fxenter;$("qhA").textContent=ME;$("qhB").textContent=b.dataset.fxenter;$("qLA").focus()})}
+const _renderMineFx=renderMine;renderMine=function(){_renderMineFx();if(!oneLeague()||!ME)return;const out=$("mineOut");if(!out)return;
+  [...out.querySelectorAll(".card")].forEach(c=>{const h=c.querySelector("h2");if(h&&/opponents$/.test(h.textContent))c.remove()});
+  [...out.querySelectorAll("p.note")].forEach(p=>{if(/^Arrange matches in/.test(p.textContent))p.innerHTML="Arrange each match with <b>Ask to play</b> below. It posts in Discord for you."});
+  const html=fxCard();if(!html)return;const w=document.createElement("div");w.innerHTML=html;const card=w.firstElementChild;
+  const me=[...out.querySelectorAll(".card")].find(c=>{const h=c.querySelector("h2");return h&&h.textContent===ME});me?me.after(card):out.prepend(card);fxWire(card)};
+const _renderHomeFx=renderHome;renderHome=function(){_renderHomeFx();const out=$("homeOut");if(!out||!loadedOnce||!oneLeague()||!ME)return;
+  const mine=S.fix.filter(f=>f.status==="open"&&f.starts<=today()&&(f.player_a===ME||f.player_b===ME));if(!mine.length)return;
+  const todo=mine.some(f=>{const rs=fxReqs(f),l=rs[rs.length-1];return !l||(!l.answered_at&&l.to_player===ME)});
+  const c=document.createElement("div");c.className="card"+(todo?" fxwk":"");c.innerHTML=`<h2 style="margin:0 0 6px">Your matches this week</h2>${mine.map(f=>`<p style="margin:0 0 4px"><b>v ${esc(fxOpp(f))}</b> · <span class="note">${esc(fxShort(f))}</span></p>`).join("")}<p class="note" style="margin:4px 0 0">Play by ${fxDue(mine[0])}.</p><div class="row" style="margin-top:10px"><button class="btn primary" type="button">${todo?"Arrange them":"My matches"}</button></div>`;
+  c.querySelector("button").onclick=()=>show("mine");out.prepend(c)};
+function renderFixAdmin(){let c=$("fxAdm");if(!ADMIN||!oneLeague()){if(c)c.remove();return}
+  const lim=new Date(Date.now()-14*864e5).toISOString().slice(0,10);
+  const list=S.fix.filter(f=>f.status==="review"||(f.status==="double_loss"&&f.due>=lim));
+  if(!c){c=document.createElement("div");c.className="card";c.id="fxAdm";$("adminPanels").prepend(c)}
+  c.innerHTML=`<h2>⚖️ League matches to decide</h2><p class="note" style="margin-top:-4px">Not played by Sunday. <b>Admin to decide</b> means both players were in touch. You can also correct a "loss for both" from the last 2 weeks.</p>
+   ${list.length?list.map(f=>`<div class="tm"><div class="who"><div class="w">${esc(f.player_a)} v ${esc(f.player_b)}</div><div class="note">Week ${f.week} · ${f.status==="review"?"<b>admin to decide</b>":"loss for both"}${fxReqs(f).map(q=>` · ${esc(q.from_player)} asked “${esc(q.proposed)}”${q.answered_at?(q.answer==="yes"?" (agreed)":" (other time)"):" (no reply)"}`).join("")}</div></div><div></div>
+     <div class="act"><button class="btn" data-fd="${f.id}:a">${esc(f.player_a)} wins</button><button class="btn" data-fd="${f.id}:b">${esc(f.player_b)} wins</button><button class="btn" data-fd="${f.id}:both">Both lose</button><button class="btn" data-fd="${f.id}:void">Doesn't count</button><button class="btn" data-fd="${f.id}:week">Another week</button></div></div>`).join(""):'<p class="note">Nothing to decide.</p>'}<p class="err" id="fdMsg" style="text-align:left"></p>`;
+  c.querySelectorAll("[data-fd]").forEach(b=>b.onclick=async()=>{const [id,o]=b.dataset.fd.split(":");if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Tap again to confirm";return}
+    const {error}=await db.rpc("lg_admin_fixture_decide",{p_pin:ADMIN,p_fixture:+id,p_outcome:o});if(error){$("fdMsg").textContent=error.message;return}await loadData();loadAdminLog()})}
+const _renderAdminBitsFx=renderAdminBits;renderAdminBits=function(){_renderAdminBitsFx();renderFixAdmin()};
+const _renderAllFx=renderAll;renderAll=function(){_renderAllFx();if(ADMIN)renderFixAdmin()};
 
 })();
 </script>
