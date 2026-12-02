@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-/OTxc/PuMhh8euk8EwSRcr2vVyC/+2UNUC1PHJICxMc=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-LAmARwup5RCYDL1ks6fpEkI0zZggv4BOtQ7QSZpvjmE=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2A25">
@@ -2098,6 +2098,15 @@ function cupStages(t){const bo=n=>`best of ${2*n-1}`;let kr=t.ko_rounds;
   if(!kr){const n=(TS.entries||[]).length||8,g=Math.ceil(n/4);kr=Math.max(1,Math.ceil(Math.log2(Math.max(2,2*g))))}
   const mid=[];for(let r=1;r<kr;r++)mid.push(`<b>${roundName({ko_rounds:kr},r)}</b> ${bo(t.legs_ko)}`);
   return [`<b>Groups</b> ${bo(t.legs_group)} (top 2 go through)`,...mid,`<b>Final</b> ${bo(t.legs_final)}`].join(" → ")}
+
+/* ===================== We've moved to 11 Darts: banner + join link (only for phones with the league code) ===================== */
+(function(){const st=document.createElement("style");st.textContent=`.moved{background:#C8102E;color:#fff;border-radius:16px;padding:14px 16px 12px;margin:12px auto 0;max-width:688px;width:calc(100% - 32px)}.moved h2{margin:0 0 4px;color:#fff;font-size:21px}.moved p{margin:0 0 10px;color:#fff;line-height:1.4}.moved .btn{background:#fff;color:#0B0B0C;border-color:#fff;width:100%;justify-content:center}.moved .mm{margin:8px 0 0;font-weight:700;color:#fff;min-height:0}`;document.head.appendChild(st);
+  const b=document.createElement("section");b.className="moved";b.id="movedBanner";b.setAttribute("aria-label","We've moved to 11 Darts");
+  b.innerHTML=`<h2>We've moved to 11 Darts</h2><p>The league, your Season 1 table and the Christmas Cup are now on 11 Darts. Sign in with Discord in one tap. Enter new results there, not here.</p><button class="btn" id="movedGo" type="button">Join 11 EOD&amp;S on 11 Darts</button><p class="mm" id="movedMsg" role="status"></p>`;
+  const hdr=document.querySelector("header.top");if(hdr)hdr.after(b);
+  $("movedGo").onclick=async()=>{const m=$("movedMsg");if(!CODE){m.textContent="Enter the 11 Regt league code on Home first, then tap this again.";show("home");return}
+    $("movedGo").disabled=true;m.textContent="Getting your link…";const {data,error}=await rpcv("lg_v_move_link",{p_code:CODE});$("movedGo").disabled=false;
+    if(error){m.textContent=error.message;return}m.textContent="Opening 11 Darts…";location.href=data}})();
 
 })();
 </script>
