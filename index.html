@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-5bX2d5OTolTZEmjOB8xovz7JY9FoaAp+eNC2JSZwgbo=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-/OTxc/PuMhh8euk8EwSRcr2vVyC/+2UNUC1PHJICxMc=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2A25">
@@ -215,7 +215,7 @@ label.f{font-size:13px}
 <body>
 
 <header class="top"><div class="in">
-  <div class="brand"><h1>Darts <span>League</span> <em class="beta">Beta</em></h1><small id="hdrStatus"></small></div>
+  <div class="brand" style="display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left"><img src="regt-badge.png" alt="XI EOD&amp;S badge" width="25" height="52" style="height:52px;width:auto;background:#fff;border-radius:6px;padding:2px;flex:none"><div style="min-width:0"><h1>Darts <span>League</span> <em class="beta">Beta</em></h1><small id="hdrStatus"></small></div></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-v="home" aria-selected="true">Home</button>
     <button role="tab" data-v="play" aria-selected="false">Play</button>
@@ -2012,7 +2012,7 @@ const _renderScorerF=renderScorer;renderScorer=function(){_renderScorerF();const
 (function(){const st=document.createElement("style");st.textContent=`.s2home{border:2px solid var(--accent);background:var(--soft)}.s2home h2{margin:0 0 4px}.s2home .btn,.wlhome .btn{text-decoration:none}.wlhome .row{margin-top:10px}`;document.head.appendChild(st)})();
 const _renderHomeLinks=renderHome;renderHome=function(){_renderHomeLinks();const out=$("homeOut");if(!out||!loadedOnce)return;
   if(SIGNUP>0&&!$("s2HomeCard")){const c=document.createElement("div");c.className="card s2home";c.id="s2HomeCard";
-    c.innerHTML=`<h2>🎯 Season ${SIGNUP} sign-up is open</h2><p class="note" style="margin:0">One big league: 2 matches a week for 10 weeks, starting <b>Mon 11 Jan</b>. Christmas Cup <b>Wed 16 Dec, 14:00</b>, then a cup every other Wednesday. Put your name down: it takes 2 minutes.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="join.html">Sign up for Season ${SIGNUP}</a><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a></div>`;out.prepend(c)}
+    c.innerHTML=`<h2>🎯 Season ${SIGNUP} sign-up is open</h2><p class="note" style="margin:0">One big league: 2 matches a week for 10 weeks, starting <b>Mon 11 Jan</b>. Christmas Cup <b>Wed 16 Dec, 14:00</b>, then a cup every other Wednesday. Put your name down: it takes 2 seconds.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="join.html">Sign up for Season ${SIGNUP}</a><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a></div>`;out.prepend(c)}
   if(!$("wlHomeCard")){const w=document.createElement("div");w.className="card wlhome";w.id="wlHomeCard";
     w.innerHTML=`<h2 style="margin:0 0 4px">📺 Watch matches live</h2><p class="note" style="margin:0">See the score of any online match as it's played. Good for tournaments and streaming on Discord.</p><div class="row"><a class="btn" href="watch.html">Watch live</a></div>`;out.appendChild(w)}};
 
