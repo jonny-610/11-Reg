@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-v1/jJugOrdtOhSH2Lsze5+NjWVfInIaN4tD+yxO72/E=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-3L7hv4IKaMz96WAqALOCLlwZi9RgHgGogmHnP7G/Ubc=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2A25">
@@ -419,6 +419,12 @@ label.f{font-size:13px}
     <div class="card" id="tHead"></div>
     <div class="card" id="tAdmin" hidden></div>
     <div id="tBody" style="display:grid;gap:14px"></div>
+    <div class="card promo11" style="margin-top:14px">
+      <div class="promo11-row"><span class="promo11-logo" role="img" aria-label="11 Darts logo"></span>
+      <div><h2 style="margin:0 0 4px">Enjoy the cup? Play more on 11 Darts</h2>
+      <p class="note" style="margin:0">11 Darts is our free online league open to everyone: friendlies any time and a cup twice a month, with the same scorer and camera.</p></div></div>
+      <div class="row" style="margin-top:10px"><a class="btn primary" href="https://jonny-610.github.io/11-Darts/" target="_blank" rel="noopener">Try 11 Darts</a><a class="btn" href="watch.html">Watch matches live</a></div>
+    </div>
   </section>
 
   <section class="view" id="v-players" hidden>
@@ -485,7 +491,9 @@ label.f{font-size:13px}
       <li><b>No reply in 48 hours:</b> the player who asked wins, 3 pts, 5-0.</li>
       <li><b>Nobody asked by Sunday:</b> a loss for both players, 0 pts, 0-5.</li>
       <li><b>Both in touch but not played:</b> an admin decides.</li>
-      <li>Tournaments every 2 weeks. Entries on the Tournaments page and in Discord.</li></ul></div>
+      <li><b>Season 2 starts Mon 11 Jan.</b> Season 1 carries on until Sun 10 Jan.</li>
+      <li><b>Cups every other Wednesday at 14:00</b>, starting with the <b>Christmas Cup on Wed 16 Dec</b>. Everyone in the league is entered. Groups best of 3 legs, quarter- and semi-finals best of 5, final best of 7. Not there when your match is due? You lose it and your opponent goes through.</li>
+      <li><b>Watching:</b> anyone can follow the score on <a href="watch.html">Watch live</a>. To show the board too, put a second phone in a Discord voice channel with its camera on, pointed at the board.</li></ul></div>
     <div class="card rules">
       <p style="margin-top:0">Arrange matches in Discord, Signal or WhatsApp. League Discord: <a href="https://discord.gg/AjRnN5Kub" target="_blank" rel="noopener">discord.gg/AjRnN5Kub</a></p>
       <h2>Match format</h2>
@@ -2004,7 +2012,7 @@ const _renderScorerF=renderScorer;renderScorer=function(){_renderScorerF();const
 (function(){const st=document.createElement("style");st.textContent=`.s2home{border:2px solid var(--accent);background:var(--soft)}.s2home h2{margin:0 0 4px}.s2home .btn,.wlhome .btn{text-decoration:none}.wlhome .row{margin-top:10px}`;document.head.appendChild(st)})();
 const _renderHomeLinks=renderHome;renderHome=function(){_renderHomeLinks();const out=$("homeOut");if(!out||!loadedOnce)return;
   if(SIGNUP>0&&!$("s2HomeCard")){const c=document.createElement("div");c.className="card s2home";c.id="s2HomeCard";
-    c.innerHTML=`<h2>🎯 Season ${SIGNUP} sign-up is open</h2><p class="note" style="margin:0">One big league: 2 matches a week for 10 weeks, starting 7 Dec or 11 Jan. Tournaments every 2 weeks. Put your name down: it takes 2 minutes.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="join.html">Sign up for Season ${SIGNUP}</a><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a></div>`;out.prepend(c)}
+    c.innerHTML=`<h2>🎯 Season ${SIGNUP} sign-up is open</h2><p class="note" style="margin:0">One big league: 2 matches a week for 10 weeks, starting <b>Mon 11 Jan</b>. Christmas Cup <b>Wed 16 Dec, 14:00</b>, then a cup every other Wednesday. Put your name down: it takes 2 minutes.</p><div class="row" style="margin-top:10px"><a class="btn primary" href="join.html">Sign up for Season ${SIGNUP}</a><a class="btn" href="${DISCORD}" target="_blank" rel="noopener">Join the Discord</a></div>`;out.prepend(c)}
   if(!$("wlHomeCard")){const w=document.createElement("div");w.className="card wlhome";w.id="wlHomeCard";
     w.innerHTML=`<h2 style="margin:0 0 4px">📺 Watch matches live</h2><p class="note" style="margin:0">See the score of any online match as it's played. Good for tournaments and streaming on Discord.</p><div class="row"><a class="btn" href="watch.html">Watch live</a></div>`;out.appendChild(w)}};
 
@@ -2076,6 +2084,14 @@ function renderFixAdmin(){let c=$("fxAdm");if(!ADMIN||!oneLeague()){if(c)c.remov
     const {error}=await db.rpc("lg_admin_fixture_decide",{p_pin:ADMIN,p_fixture:+id,p_outcome:o});if(error){$("fdMsg").textContent=error.message;return}await loadData();loadAdminLog()})}
 const _renderAdminBitsFx=renderAdminBits;renderAdminBits=function(){_renderAdminBitsFx();renderFixAdmin()};
 const _renderAllFx=renderAll;renderAll=function(){_renderAllFx();if(ADMIN)renderFixAdmin()};
+
+/* ===================== Santa caller: 1 Dec to 6 Jan ===================== */
+function santaTime(){const d=new Date(),m=d.getMonth()+1,day=d.getDate();return m===12||(m===1&&day<=6)}
+const _sayNormal=say;say=function(t){if(!santaTime())return _sayNormal(t);if(!CALLER||!("speechSynthesis" in window))return;
+  try{t=String(t).replace(/^one hundred and eighty!/,"Ho ho ho! One hundred and eighty!").replace(/game shot, and the match!/,"Game shot, and the match! Merry Christmas!").replace(/^Caller on$/,"Ho ho ho! Santa is calling your game.");
+    const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=0.82;u.pitch=0.45;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+    const v=vs.find(v=>/(male|daniel|arthur|george|oliver|fred|ralph|thomas|james|rishi)/i.test(v.name)&&!/female/i.test(v.name)&&/en-GB/i.test(v.lang))||vs.find(v=>/(male|daniel|arthur|george|oliver|fred|ralph|thomas|james)/i.test(v.name)&&!/female/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang));
+    if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}};
 
 })();
 </script>
