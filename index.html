@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-3L7hv4IKaMz96WAqALOCLlwZi9RgHgGogmHnP7G/Ubc=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4IjU0FmHjA3fgUdsdEROyq4G1BzbA2rNJnEKGGm6JgU=' 'sha256-5bX2d5OTolTZEmjOB8xovz7JY9FoaAp+eNC2JSZwgbo=' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ooiauesumnqcjlulpteb.supabase.co; connect-src https://ooiauesumnqcjlulpteb.supabase.co wss://ooiauesumnqcjlulpteb.supabase.co https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1D2A25">
@@ -492,7 +492,7 @@ label.f{font-size:13px}
       <li><b>Nobody asked by Sunday:</b> a loss for both players, 0 pts, 0-5.</li>
       <li><b>Both in touch but not played:</b> an admin decides.</li>
       <li><b>Season 2 starts Mon 11 Jan.</b> Season 1 carries on until Sun 10 Jan.</li>
-      <li><b>Cups every other Wednesday at 14:00</b>, starting with the <b>Christmas Cup on Wed 16 Dec</b>. Everyone in the league is entered. Groups best of 3 legs, quarter- and semi-finals best of 5, final best of 7. Not there when your match is due? You lose it and your opponent goes through.</li>
+      <li><b>Cups every other Wednesday at 14:00</b>, starting with the <b>Christmas Cup on Wed 16 Dec</b>. Everyone in the league is entered. In order: <b>groups</b> (best of 3 legs), <b>quarter-finals</b> (best of 5), <b>semi-finals</b> (best of 5), then the <b>final</b> (best of 7). Not there when your match is due? You lose it and your opponent goes through.</li>
       <li><b>Watching:</b> anyone can follow the score on <a href="watch.html">Watch live</a>. To show the board too, put a second phone in a Discord voice channel with its camera on, pointed at the board.</li></ul></div>
     <div class="card rules">
       <p style="margin-top:0">Arrange matches in Discord, Signal or WhatsApp. League Discord: <a href="https://discord.gg/AjRnN5Kub" target="_blank" rel="noopener">discord.gg/AjRnN5Kub</a></p>
@@ -995,7 +995,7 @@ function renderT(){
   const head=$("tHead");if(!head)return;const t=tCur();
   const pick=TS.list.length>1?`<label class="f" style="margin-bottom:8px">Tournament<select id="tPick">${TS.list.map(x=>`<option value="${x.id}" ${x.id===TS.cur?"selected":""}>${esc(x.name)}${x.status==="finished"?" (finished)":""}</option>`).join("")}</select></label>`:"";
   const stTxt={open:"Entries open",groups:"Group stage",knockout:"Knockout",finished:"Finished"};
-  head.innerHTML=t?`${pick}<h2 style="margin-bottom:4px">${esc(t.name)}</h2><p class="note" style="margin:0"><span class="pill ${t.status==="finished"?"ok":"bad"}" style="background:var(--warn-soft);color:var(--ink)">${stTxt[t.status]}</span> ${t.kind==="playoff"?` · League playoff · Matches first to ${t.legs_ko} · Final first to ${t.legs_final}`:` · Groups first to ${t.legs_group} · Knockout first to ${t.legs_ko} · Final first to ${t.legs_final} · 8–32 players`}</p>${TS.msg?`<p class="err" style="text-align:left">${esc(TS.msg)}</p>`:""}`
+  head.innerHTML=t?`${pick}<h2 style="margin-bottom:4px">${esc(t.name)}</h2><p class="note" style="margin:0"><span class="pill ${t.status==="finished"?"ok":"bad"}" style="background:var(--warn-soft);color:var(--ink)">${stTxt[t.status]}</span> ${t.kind==="playoff"?` · League playoff · Matches first to ${t.legs_ko} · Final first to ${t.legs_final}`:` · ${cupStages(t)}`}</p>${TS.msg?`<p class="err" style="text-align:left">${esc(TS.msg)}</p>`:""}`
     :`<h2>Tournaments</h2><p class="note">No tournaments yet. The admin creates one, then players put their names down here.</p>${TS.msg?`<p class="err" style="text-align:left">${esc(TS.msg)}</p>`:""}`;
   const tp=$("tPick");if(tp)tp.onchange=()=>{TS.cur=+tp.value;try{localStorage.setItem("darts-t-cur",TS.cur)}catch(e){}TS.open=null;loadT()};
   // admin card
@@ -2092,6 +2092,12 @@ const _sayNormal=say;say=function(t){if(!santaTime())return _sayNormal(t);if(!CA
     const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=0.82;u.pitch=0.45;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
     const v=vs.find(v=>/(male|daniel|arthur|george|oliver|fred|ralph|thomas|james|rishi)/i.test(v.name)&&!/female/i.test(v.name)&&/en-GB/i.test(v.lang))||vs.find(v=>/(male|daniel|arthur|george|oliver|fred|ralph|thomas|james)/i.test(v.name)&&!/female/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang));
     if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}};
+
+/* ===================== Cup stages shown in order, as "best of" ===================== */
+function cupStages(t){const bo=n=>`best of ${2*n-1}`;let kr=t.ko_rounds;
+  if(!kr){const n=(TS.entries||[]).length||8,g=Math.ceil(n/4);kr=Math.max(1,Math.ceil(Math.log2(Math.max(2,2*g))))}
+  const mid=[];for(let r=1;r<kr;r++)mid.push(`<b>${roundName({ko_rounds:kr},r)}</b> ${bo(t.legs_ko)}`);
+  return [`<b>Groups</b> ${bo(t.legs_group)} (top 2 go through)`,...mid,`<b>Final</b> ${bo(t.legs_final)}`].join(" → ")}
 
 })();
 </script>
